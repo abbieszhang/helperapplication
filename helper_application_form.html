@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apply: Second Helper Position</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F0F5F1;
+    --card: #FFFFFF;
+    --ink: #26332F;
+    --sub: #5B6D66;
+    --blue: #6B8CAE;
+    --blue-dark: #2E4A63;
+    --coral: #D9724F;
+    --coral-dark: #7A3520;
+    --mustard: #D9A441;
+    --mustard-dark: #6E4F13;
+    --border: #DCE5DF;
+    --radius: 10px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    font-family:'Public Sans', sans-serif;
+    color:var(--ink);
+    padding:32px 16px 80px;
+  }
+  .wrap{max-width:640px;margin:0 auto;}
+  .hero{
+    background:var(--card);
+    border-radius:16px;
+    padding:32px 28px 28px;
+    margin-bottom:20px;
+  }
+  .venn{display:flex;justify-content:center;margin-bottom:18px;}
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:26px;
+    line-height:1.25;
+    margin:0 0 10px;
+    text-align:center;
+    color:var(--blue-dark);
+  }
+  .sub{
+    text-align:center;
+    color:var(--sub);
+    font-size:14.5px;
+    line-height:1.6;
+    margin:0 0 4px;
+  }
+  .tags{
+    display:flex;
+    gap:8px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-top:16px;
+  }
+  .tag{
+    font-size:12.5px;
+    font-weight:500;
+    padding:5px 12px;
+    border-radius:999px;
+  }
+  .tag.a{background:#E7EFF4;color:var(--blue-dark);}
+  .tag.b{background:#FBECE6;color:var(--coral-dark);}
+  .tag.c{background:#F8EFDA;color:var(--mustard-dark);}
+
+  .card{
+    background:var(--card);
+    border-radius:16px;
+    padding:26px 28px;
+    margin-bottom:16px;
+  }
+  .section-title{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:16px;
+    color:var(--blue-dark);
+    margin:0 0 16px;
+    padding-bottom:10px;
+    border-bottom:1px solid var(--border);
+  }
+  label{
+    display:block;
+    font-size:13.5px;
+    font-weight:500;
+    color:var(--ink);
+    margin:16px 0 6px;
+  }
+  label .req{color:var(--coral);}
+  label .hint{
+    display:block;
+    font-weight:400;
+    color:var(--sub);
+    font-size:12.5px;
+    margin-top:2px;
+  }
+  input[type=text], input[type=tel], input[type=email], input[type=number], input[type=date], select, textarea{
+    width:100%;
+    padding:10px 12px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    font-family:'Public Sans', sans-serif;
+    font-size:14.5px;
+    color:var(--ink);
+    background:#FCFDFC;
+  }
+  textarea{resize:vertical;min-height:70px;}
+  input:focus, select:focus, textarea:focus{
+    outline:none;
+    border-color:var(--blue);
+    box-shadow:0 0 0 3px rgba(107,140,174,0.15);
+  }
+  .radio-row, .check-row{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:6px;
+  }
+  .radio-opt, .check-opt{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    border:1px solid var(--border);
+    padding:8px 12px;
+    border-radius:8px;
+    font-size:13.5px;
+    cursor:pointer;
+    background:#FCFDFC;
+  }
+  .radio-opt input, .check-opt input{margin:0;width:auto;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  @media(max-width:480px){.grid2{grid-template-columns:1fr;}}
+
+  .submit-btn{
+    width:100%;
+    padding:14px;
+    background:var(--blue-dark);
+    color:#fff;
+    border:none;
+    border-radius:10px;
+    font-size:15px;
+    font-weight:500;
+    cursor:pointer;
+    margin-top:8px;
+  }
+  .submit-btn:active{transform:scale(0.99);}
+  .note{
+    text-align:center;
+    font-size:12px;
+    color:var(--sub);
+    margin-top:12px;
+    line-height:1.6;
+  }
+  .success{
+    display:none;
+    text-align:center;
+    padding:40px 20px;
+  }
+  .success.show{display:block;}
+  .success h2{
+    font-family:'Fraunces', serif;
+    color:var(--blue-dark);
+    font-size:20px;
+  }
+  .success p{color:var(--sub);font-size:14px;}
+  #formArea.hide{display:none;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="venn">
+      <svg width="200" height="90" viewBox="0 0 200 90">
+        <circle cx="78" cy="45" r="40" fill="#6B8CAE" opacity="0.85"/>
+        <circle cx="122" cy="45" r="40" fill="#D9724F" opacity="0.85"/>
+        <text x="55" y="49" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11" font-weight="500" fill="#fff">Helper A</text>
+        <text x="145" y="49" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="11" font-weight="500" fill="#fff">Helper B</text>
+        <text x="100" y="49" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="10" font-weight="500" fill="#3A2A20">team</text>
+      </svg>
+    </div>
+    <h1>Second live-in helper needed<br>to join our family team</h1>
+    <p class="sub">Chinese/Canadian family in an international condo · two kids (4 years and 2 months) · working alongside our current Filipino helper, whom we love</p>
+    <div class="tags">
+      <span class="tag a">Newborn &amp; infant care</span>
+      <span class="tag b">Cooking skills</span>
+      <span class="tag c">Loves children</span>
+    </div>
+  </div>
+
+  <div id="formArea">
+  <form class="card" id="appForm">
+    <div class="section-title">About you</div>
+
+    <label>Full name <span class="req">*</span></label>
+    <input type="text" name="fullName" required>
+
+    <label>Upload a recent photo of yourself <span class="req">*</span>
+      <span class="hint">JPG or PNG, under 5MB</span>
+    </label>
+    <input type="file" name="photo" id="photoInput" accept="image/*" required>
+    <div id="photoPreviewWrap" style="margin-top:10px;display:none;">
+      <img id="photoPreview" style="max-width:120px;border-radius:8px;border:1px solid var(--border);">
+    </div>
+
+    <div class="grid2">
+      <div>
+        <label>Age <span class="req">*</span></label>
+        <input type="number" name="age" min="18" max="65" required>
+      </div>
+      <div>
+        <label>Nationality <span class="req">*</span></label>
+        <input type="text" name="nationality" required>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div>
+        <label>Contact number / WhatsApp <span class="req">*</span></label>
+        <input type="tel" name="phone" required>
+      </div>
+      <div>
+        <label>Email</label>
+        <input type="email" name="email">
+      </div>
+    </div>
+
+    <label>Current status <span class="req">*</span></label>
+    <select name="status" required>
+      <option value="">Select one</option>
+      <option>Transfer within Singapore</option>
+      <option>Overseas, applying for new work permit</option>
+      <option>Currently on home leave / break</option>
+      <option>Other</option>
+    </select>
+
+    <div class="section-title" style="margin-top:24px;">Experience</div>
+
+    <label>Years of experience as a domestic helper <span class="req">*</span></label>
+    <input type="number" name="yearsExp" min="0" required>
+
+    <label>Have you cared for a newborn or infant under 6 months before? <span class="req">*</span></label>
+    <div class="radio-row">
+      <label class="radio-opt"><input type="radio" name="newbornExp" value="Yes" required> Yes</label>
+      <label class="radio-opt"><input type="radio" name="newbornExp" value="No"> No</label>
+    </div>
+
+    <label>Tell us about your experience with newborns and young children
+      <span class="hint">Ages of children cared for, what duties, how long</span>
+    </label>
+    <textarea name="childcareDetails"></textarea>
+
+    <label>How would you rate your cooking skills? <span class="req">*</span></label>
+    <div class="radio-row">
+      <label class="radio-opt"><input type="radio" name="cookingLevel" value="Basic" required> Basic</label>
+      <label class="radio-opt"><input type="radio" name="cookingLevel" value="Good"> Good</label>
+      <label class="radio-opt"><input type="radio" name="cookingLevel" value="Very confident"> Very confident</label>
+    </div>
+
+    <label>What cuisines or dishes are you comfortable cooking?</label>
+    <textarea name="cuisines"></textarea>
+
+    <label>Languages spoken</label>
+    <input type="text" name="languages" placeholder="e.g. English, Tagalog, basic Mandarin">
+
+    <div class="section-title" style="margin-top:24px;">Working with our family</div>
+
+    <label>We already have one helper on-site. Are you comfortable working closely as a team and dividing tasks with another helper? <span class="req">*</span></label>
+    <div class="radio-row">
+      <label class="radio-opt"><input type="radio" name="teamwork" value="Yes" required> Yes</label>
+      <label class="radio-opt"><input type="radio" name="teamwork" value="Not sure"> Not sure</label>
+    </div>
+
+    <label>Earliest available start date <span class="req">*</span></label>
+    <input type="date" name="startDate" required>
+
+    <label>Previous employer reference <span class="hint">Name and contact, optional</span></label>
+    <input type="text" name="reference">
+
+    <label>Anything else you would like to share?</label>
+    <textarea name="notes"></textarea>
+
+    <button type="submit" class="submit-btn">Submit application</button>
+    <p class="note">Once shortlisted, we will contact you directly to arrange an interview.</p>
+  </form>
+  </div>
+
+  <div class="success" id="successMsg">
+    <h2>Application received</h2>
+    <p>Thank you for applying. If shortlisted, we will reach out to arrange an interview.</p>
+  </div>
+
+</div>
+
+<script>
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx6R9SNyEmRu4I4nVZX5SRcbwYZw49CSG2ABqR0-KR_J36gwwdbmYtzRrwtbWMf8e2WOA/exec';
+const MAX_PHOTO_BYTES = 5 * 1024 * 1024; // 5MB
+
+document.getElementById('photoInput').addEventListener('change', function(e){
+  const file = e.target.files[0];
+  const wrap = document.getElementById('photoPreviewWrap');
+  const img = document.getElementById('photoPreview');
+  if(!file){ wrap.style.display = 'none'; return; }
+  if(file.size > MAX_PHOTO_BYTES){
+    alert('That photo is over 5MB. Please choose a smaller file.');
+    e.target.value = '';
+    wrap.style.display = 'none';
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = function(ev){
+    img.src = ev.target.result;
+    wrap.style.display = 'block';
+  };
+  reader.readAsDataURL(file);
+});
+
+function fileToBase64(file){
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result.split(',')[1]); // strip data: prefix
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+document.getElementById('appForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  const form = e.target;
+  const submitBtn = form.querySelector('.submit-btn');
+  const data = {};
+  new FormData(form).forEach((v,k)=>{ if(k !== 'photo') data[k] = v; });
+  data.submittedAt = new Date().toISOString();
+
+  const photoFile = document.getElementById('photoInput').files[0];
+  if(photoFile){
+    if(photoFile.size > MAX_PHOTO_BYTES){
+      alert('That photo is over 5MB. Please choose a smaller file.');
+      return;
+    }
+    data.photoBase64 = await fileToBase64(photoFile);
+    data.photoName = photoFile.name;
+    data.photoType = photoFile.type;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Submitting...';
+
+  try{
+    // no-cors is required because Apps Script web apps don't return CORS
+    // headers for POST; we can't read the response, but the write still happens.
+    await fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(data)
+    });
+  }catch(err){
+    console.error('Could not submit application', err);
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Submit application';
+    alert('Something went wrong submitting your application. Please try again.');
+    return;
+  }
+
+  document.getElementById('formArea').classList.add('hide');
+  document.getElementById('successMsg').classList.add('show');
+});
+</script>
+</body>
+</html>
